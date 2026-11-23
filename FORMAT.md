@@ -26,6 +26,14 @@ Character: Tosbi, a calm, curious turtle; a surprise pops out of his shell every
 - Push the final EN video to this repo (shorts/ or long/), schedule it in Metricool (brand 8030099) as a DRAFT
   via raw.githubusercontent.com URL: type short/video, madeForKids=true, category EDUCATION, EN title, EN+TR description.
 - Send the TR track mp3 to the owner; they add it in YouTube Studio → Subtitles/Languages → Turkish → Audio.
+- HASHTAGS (owner rule 2026-11-23): keep languages apart. The main (English) description gets ENGLISH hashtags only;
+  Turkish hashtags go only in the Turkish title/description (YouTube Studio → Diller → Türkçe), which the weekly summary
+  gives the owner for every video together with its TR track. 3–5 hashtags each, the first 3 show above the title.
+  Pick the highest-interest tags (vidIQ keyword_research when credits allow; never other brands' names like "Ms Rachel").
+  EN base (vidIQ 2026-11-23: "toddler learning video" 108K/mo, "educational videos for kids" 111K/mo +60%,
+  "learning videos for toddlers" 79K/mo, "baby learning" 99K/mo): #Shorts (Shorts only) + 1 topic tag (#AnimalSounds,
+  #SeaAnimals, #FirstWords, #LearnColors ...) + #ToddlerLearningVideo #EducationalVideosForKids (+ #BabyLearning).
+  TR base: #ÇocuklarİçinİngilizceÖğren + 1 topic tag (#HayvanSesleri, #İngilizceRenkler ...) + #OkulÖncesi #ÇocukVideoları.
 - Owner approves every draft in Metricool. Nothing auto-publishes without approval.
 
 ## Engine
