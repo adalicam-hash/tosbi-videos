@@ -55,3 +55,12 @@ The owner wants the channel to grow with new characters and new kinds of stories
   episodes), extending pipeline/engine.py as needed. Keep: ages 2–6, calm pacing, no scary or unsafe behavior,
   English key words on screen, both EN and TR tracks, event-first timing.
 - Any big change (new character, new format) is announced in the weekly summary, and still goes out as a draft only.
+
+## Planned experiment: "soft 3D" look (owner approved 2026-11-23, run in week of 2026-11-30)
+- Owner asked whether 3D-style visuals get more attention. Decision: no full 3D switch yet (too little data); instead test
+  a "soft 3D" style in the existing SVG engine: radial-gradient shading on bodies/shell/items, soft highlight (rim light),
+  blurred contact shadow on the ground, slightly deeper sky gradient. Same characters, same colors, same format.
+- Apply it to ONE Short only (the Thursday slot, a Tosbi-only episode, not the Zıpzıp one) behind an engine flag
+  (e.g. `--style soft3d`); the other two Shorts and the long video stay in the current flat style.
+- Show the owner a before/after still in the weekly summary, flag it clearly, log it in PERFORMANCE.md, and compare its
+  views over the following weeks against the flat Shorts. Switch everything only if it clearly wins.
