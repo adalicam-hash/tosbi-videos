@@ -222,3 +222,120 @@ def boat(x, y, r, squash=0.0):
 
 DRAW.update({"cow": cow, "sheep": sheep, "chicken": chicken, "cup": cup, "hat": hat, "shoe": shoe,
              "car": car, "bus": bus, "boat": boat})
+
+
+# ---- week 2026-11-23: more animal sounds, sea animals, food (original designs)
+def _sq(x, y, r, squash, b):
+    s = r / 70
+    return _g(x, y, s * (1 + 0.2 * squash), s * (1 - 0.25 * squash), b)
+
+
+def bee(x, y, r, squash=0.0):
+    b = (f'<ellipse cx="-14" cy="-52" rx="26" ry="36" fill="#E9F7FF" stroke="{INK}" stroke-width="{SW}" opacity="0.95" transform="rotate(-20 -14 -52)"/>'
+         f'<ellipse cx="22" cy="-50" rx="24" ry="32" fill="#E9F7FF" stroke="{INK}" stroke-width="{SW}" opacity="0.95" transform="rotate(20 22 -50)"/>'
+         f'<path d="M 66 6 L 88 12 L 66 20 Z" fill="{INK}"/>'
+         f'<ellipse cx="0" cy="10" rx="70" ry="50" fill="#FFD93D" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M 0 -38 Q 12 10 0 58 L 22 56 Q 34 10 22 -36 Z" fill="#3B2A20"/>'
+         '<path d="M 40 -26 Q 50 10 40 46 L 54 38 Q 62 10 54 -18 Z" fill="#3B2A20"/>'
+         '<circle cx="-36" cy="0" r="9" fill="#3B2A20"/><circle cx="-33" cy="-3" r="3" fill="#fff"/>'
+         f'<path d="M -54 22 Q -44 30 -34 22" fill="none" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-54" cy="10" r="7" fill="#FF9AA2" opacity="0.8"/>'
+         f'<path d="M -46 -36 Q -56 -64 -70 -66 M -30 -40 Q -32 -66 -44 -76" fill="none" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-70" cy="-66" r="6" fill="#3B2A20"/><circle cx="-44" cy="-76" r="6" fill="#3B2A20"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def horse(x, y, r, squash=0.0):
+    b = (f'<path d="M -30 -56 L -40 -92 L -10 -66 Z" fill="#B5764A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 30 -56 L 40 -92 L 10 -66 Z" fill="#B5764A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -20 -70 Q 0 -96 22 -72 Q 10 -50 -20 -70 Z" fill="#5A3A24" stroke="{INK}" stroke-width="4"/>'
+         f'<ellipse cx="0" cy="-10" rx="50" ry="64" fill="#B5764A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="0" cy="36" rx="40" ry="30" fill="#E8C39E" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-14" cy="36" rx="5" ry="8" fill="#5A3A24"/><ellipse cx="14" cy="36" rx="5" ry="8" fill="#5A3A24"/>'
+         '<circle cx="-22" cy="-22" r="9" fill="#3B2A20"/><circle cx="22" cy="-22" r="9" fill="#3B2A20"/>'
+         '<circle cx="-19" cy="-25" r="3" fill="#fff"/><circle cx="25" cy="-25" r="3" fill="#fff"/>'
+         '<path d="M -6 -60 L 0 -40 L 6 -60 Z" fill="#fff"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def frog(x, y, r, squash=0.0):
+    b = (f'<circle cx="-32" cy="-44" r="26" fill="#6CC04A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="32" cy="-44" r="26" fill="#6CC04A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="0" cy="10" rx="74" ry="52" fill="#6CC04A" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="0" cy="28" rx="44" ry="24" fill="#C8EFA0"/>'
+         '<circle cx="-32" cy="-46" r="14" fill="#fff"/><circle cx="32" cy="-46" r="14" fill="#fff"/>'
+         '<circle cx="-30" cy="-44" r="8" fill="#3B2A20"/><circle cx="34" cy="-44" r="8" fill="#3B2A20"/>'
+         f'<path d="M -36 2 Q 0 26 36 2" fill="none" stroke="{INK}" stroke-width="5"/>'
+         '<circle cx="-50" cy="-4" r="8" fill="#FF9AA2" opacity="0.8"/><circle cx="50" cy="-4" r="8" fill="#FF9AA2" opacity="0.8"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def fish(x, y, r, squash=0.0):
+    b = (f'<path d="M 50 0 L 92 -36 L 88 36 Z" fill="#FFC93C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="-6" cy="0" rx="66" ry="46" fill="#4CA8E0" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -10 -44 Q 10 -70 30 -40" fill="#FFC93C" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M 4 6 Q 24 20 12 34 Q 0 24 4 6 Z" fill="#FFC93C" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="20" cy="-16" r="6" fill="#BFE7FF"/><circle cx="36" cy="2" r="5" fill="#BFE7FF"/><circle cx="-2" cy="-24" r="4" fill="#BFE7FF"/>'
+         '<circle cx="-36" cy="-10" r="10" fill="#3B2A20"/><circle cx="-33" cy="-13" r="3.5" fill="#fff"/>'
+         f'<path d="M -66 12 Q -58 20 -50 12" fill="none" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-86" cy="-40" r="8" fill="#BFE7FF" stroke="#7CC4F0" stroke-width="3"/>'
+         '<circle cx="-78" cy="-64" r="5" fill="#BFE7FF" stroke="#7CC4F0" stroke-width="3"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def crab(x, y, r, squash=0.0):
+    legs = "".join(f'<path d="M {sx*40} {10+i*14} L {sx*80} {26+i*16}" stroke="{INK}" stroke-width="7"/>'
+                   for sx in (-1, 1) for i in range(3))
+    b = (legs +
+         f'<path d="M -50 -20 L -66 -56" stroke="{INK}" stroke-width="7"/><path d="M 50 -20 L 66 -56" stroke="{INK}" stroke-width="7"/>'
+         f'<path d="M -66 -56 m -22 0 a 22 22 0 1 1 30 18 L -66 -56 Z" fill="#E94B3C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 66 -56 m 22 0 a 22 22 0 1 0 -30 18 L 66 -56 Z" fill="#E94B3C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="0" cy="10" rx="62" ry="42" fill="#E94B3C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -16 -28 L -16 -52 M 16 -28 L 16 -52" stroke="{INK}" stroke-width="5"/>'
+         f'<circle cx="-16" cy="-56" r="11" fill="#fff" stroke="{INK}" stroke-width="4"/><circle cx="16" cy="-56" r="11" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-14" cy="-55" r="5" fill="#3B2A20"/><circle cx="18" cy="-55" r="5" fill="#3B2A20"/>'
+         f'<path d="M -18 18 Q 0 32 18 18" fill="none" stroke="{INK}" stroke-width="5"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def octopus(x, y, r, squash=0.0):
+    arms = "".join(f'<path d="M {ax} 20 Q {ax + d * 10} 60 {ax + d * 26} 78" fill="none" stroke="{INK}" stroke-width="{SW + 20}" stroke-linecap="round"/>'
+                   f'<path d="M {ax} 20 Q {ax + d * 10} 60 {ax + d * 26} 78" fill="none" stroke="#C3A6FF" stroke-width="20" stroke-linecap="round"/>'
+                   for ax, d in [(-48, -1), (-18, -1), (18, 1), (48, 1)])
+    b = (arms +
+         f'<path d="M -64 30 Q -70 -76 0 -76 Q 70 -76 64 30 Z" fill="#C3A6FF" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-22" cy="-14" r="10" fill="#3B2A20"/><circle cx="22" cy="-14" r="10" fill="#3B2A20"/>'
+         '<circle cx="-19" cy="-17" r="3.5" fill="#fff"/><circle cx="25" cy="-17" r="3.5" fill="#fff"/>'
+         f'<path d="M -12 10 Q 0 20 12 10" fill="none" stroke="{INK}" stroke-width="5"/>'
+         '<circle cx="-40" cy="6" r="8" fill="#FF9AA2" opacity="0.8"/><circle cx="40" cy="6" r="8" fill="#FF9AA2" opacity="0.8"/>'
+         '<circle cx="-30" cy="-50" r="7" fill="#fff" opacity="0.5"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def milk(x, y, r, squash=0.0):
+    b = (f'<path d="M -40 -40 L -40 70 L 40 70 L 40 -40 L 26 -70 L -26 -70 Z" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -26 -70 L -26 -84 L 26 -84 L 26 -70" fill="#3C8DE9" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -40 -40 L 40 -40" stroke="{INK}" stroke-width="4"/>'
+         '<rect x="-40" y="-10" width="80" height="50" fill="#3C8DE9"/>'
+         '<circle cx="-12" cy="14" r="9" fill="#fff"/><circle cx="12" cy="18" r="7" fill="#fff"/>'
+         f'<path d="M -40 -10 L 40 -10 M -40 40 L 40 40" stroke="{INK}" stroke-width="4"/>'
+         '<rect x="-32" y="-34" width="8" height="20" rx="4" fill="#BFE7FF" opacity="0.8"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def bread(x, y, r, squash=0.0):
+    b = (f'<path d="M -70 60 L -70 -10 Q -90 -60 -40 -66 Q 0 -86 40 -66 Q 90 -60 70 -10 L 70 60 Z" fill="#E0A458" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M -58 52 L -58 -6 Q -74 -48 -36 -54 Q 0 -72 36 -54 Q 74 -48 58 -6 L 58 52 Z" fill="#FFE6B0"/>'
+         '<circle cx="-20" cy="0" r="5" fill="#E8C27A"/><circle cx="16" cy="18" r="5" fill="#E8C27A"/><circle cx="4" cy="-24" r="4" fill="#E8C27A"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def egg(x, y, r, squash=0.0):
+    b = (f'<path d="M 0 -78 C -52 -78 -66 10 -60 30 C -52 66 52 66 60 30 C 66 10 52 -78 0 -78 Z" fill="#FFF8EC" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-22" cy="-34" rx="11" ry="20" fill="#fff" transform="rotate(20 -22 -34)"/>'
+         '<circle cx="18" cy="20" r="6" fill="#F5E3C8"/><circle cx="-10" cy="36" r="4" fill="#F5E3C8"/>')
+    return _sq(x, y, r, squash, b)
+
+
+DRAW.update({"bee": bee, "horse": horse, "frog": frog, "fish": fish, "crab": crab, "octopus": octopus,
+             "milk": milk, "bread": bread, "egg": egg})

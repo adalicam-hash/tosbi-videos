@@ -168,14 +168,15 @@ def build(seg_names, long=False):
         end, _ = tl.place(ask["en"], ask["tr"], t, align=False)
         t = end + 0.2
         tl.bubbles.append((b0, t))
+        fl = E.friend_lines(seg)
         if seg.get("friend"):
             tl.friend.append([t, None])
             t += 1.0  # hop-in
-            end, _ = tl.place(E.FRIEND_HELLO["en"], E.FRIEND_HELLO["tr"], t, align=False)
+            end, _ = tl.place(fl["hello"]["en"], fl["hello"]["tr"], t, align=False)
             tl.zjumps.append(end - 0.9)
             t = end + 0.3
-            end, wt = tl.place(E.TAKE_TURNS["en"], E.TAKE_TURNS["tr"], t)
-            tl.words.append(dict(t=wt, text=E.TAKE_TURNS["word"], color="#2BB3A3"))
+            end, wt = tl.place(fl["lesson"]["en"], fl["lesson"]["tr"], t)
+            tl.words.append(dict(t=wt, text=fl["lesson"]["word"], color="#2BB3A3"))
             t = end + 0.5
         end, wt = tl.place(E.KNOCK["en"], E.KNOCK["tr"], t)
         tl.knocks += [wt + 0.02, wt + 0.38]
@@ -221,7 +222,7 @@ def build(seg_names, long=False):
         tl.celebrate.append((wt, end + 0.8))
         t = end + 0.9
         if seg.get("friend"):
-            end, _ = tl.place(E.FRIEND_BYE["en"], E.FRIEND_BYE["tr"], t, align=False)
+            end, _ = tl.place(fl["bye"]["en"], fl["bye"]["tr"], t, align=False)
             t = end + 0.5
         if si < len(seg_names) - 1:
             tl.clears.append(t)
@@ -555,6 +556,9 @@ def all_lines():
             yield f"{name}/quiz-q {it['name']}", *E.quiz_q(it)
             yield f"{name}/quiz-a {it['name']}", *E.quiz_a(it)
         yield f"{name}/summary", seg["summary"]["en"], seg["summary"]["tr"]
+        if seg.get("friend_lines"):
+            for k, d in seg["friend_lines"].items():
+                yield f"{name}/friend-{k}", d["en"], d["tr"]
     for k in ["INTRO", "ASK", "ASK_AGAIN", "KNOCK", "REPEAT", "COUNT", "OUTRO", "QUIZ_INTRO", "FRIEND_HELLO", "TAKE_TURNS", "FRIEND_BYE"]:
         d = getattr(E, k)
         yield k, d["en"], d["tr"]

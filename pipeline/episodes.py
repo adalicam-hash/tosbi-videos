@@ -104,6 +104,57 @@ SEGMENTS = {
         summary=dict(word="3 vehicles!", en=[("en", "Car, bus and boat!"), ("en", "Three vehicles!")],
                      tr=[("tr", "Üç taşıt!"), ("en", "Three vehicles!")]),
     ),
+    # ---- week 2026-11-23 (data: animal sounds + everyday objects lead; see PERFORMANCE.md)
+    "sounds": dict(
+        word_color=["#E0A800", "#8B5E3C", "#2FA36B"],
+        items=[
+            dict(kind="bee", name="bee", tr_name="Arı", word="BEE",
+                 en=[("en", "Buzz, buzz, buzz!"), ("en", "A bee!")], tr=[("tr", "Vızz, vızz! Arı!"), ("en", "Bee!")]),
+            dict(kind="horse", name="horse", tr_name="At", word="HORSE",
+                 en=[("en", "Neigh! Clip, clop!"), ("en", "A horse!")], tr=[("tr", "Iii-ha! Tıgıdık!"), ("en", "Horse!")]),
+            dict(kind="frog", name="frog", tr_name="Kurbağa", word="FROG",
+                 en=[("en", "Ribbit, ribbit, ribbit!"), ("en", "A frog!")], tr=[("tr", "Vrak, vrak! Kurbağa!"), ("en", "Frog!")]),
+        ],
+        summary=dict(word="Animal sounds!", en=[("en", "Buzz! Neigh! Ribbit!"), ("en", "Three animal friends!")],
+                     tr=[("tr", "Üç hayvan arkadaş!"), ("en", "Animal friends!")]),
+    ),
+    "sea": dict(
+        word_color=["#3C8DE9", "#E94B3C", "#7B4BC8"],
+        items=[
+            dict(kind="fish", name="fish", tr_name="Balık", word="FISH",
+                 en=[("en", "Blub, blub, blub!"), ("en", "A fish!")], tr=[("tr", "Blup, blup! Balık!"), ("en", "Fish!")]),
+            dict(kind="crab", name="crab", tr_name="Yengeç", word="CRAB",
+                 en=[("en", "Snip, snap! Snip, snap!"), ("en", "A crab!")], tr=[("tr", "Çıt, çıt! Yengeç!"), ("en", "Crab!")]),
+            dict(kind="octopus", name="octopus", tr_name="Ahtapot", word="OCTOPUS",
+                 en=[("en", "Look! Eight wiggly arms!"), ("en", "An octopus!")], tr=[("tr", "Sekiz kol! Ahtapot!"), ("en", "Octopus!")]),
+        ],
+        summary=dict(word="Sea friends!", en=[("en", "Fish, crab, octopus!"), ("en", "Three sea friends!")],
+                     tr=[("tr", "Üç deniz arkadaşı!"), ("en", "Sea friends!")]),
+    ),
+    # Zıpzıp's 2nd episode, theme: sharing. friend_lines override the default hello / take-turns / bye lines.
+    "food": dict(
+        friend=True,
+        friend_lines=dict(
+            hello=dict(en=[("en", "Hi Tosbi! I'm Zipzip!", "zip"), ("en", "I'm so hungry!", "zip")],
+                       tr=[("tr", "Merhaba! Ben Zıpzıp! Çok açım!", "zip")]),
+            lesson=dict(en=[("en", "Hi Zipzip! Okay!"), ("en", "Let's share!")],
+                        tr=[("tr", "Tamam, paylaşalım!"), ("en", "Let's share!")], word="Let's share!"),
+            bye=dict(en=[("en", "Sharing is so much fun!", "zip")], tr=[("tr", "Paylaşmak güzel!", "zip")]),
+        ),
+        word_color=["#3C8DE9", "#C77A2E", "#E0A800"],
+        items=[
+            dict(kind="milk", name="milk", tr_name="Süt", word="MILK",
+                 en=[("en", "Glug, glug, glug!"), ("en", "Milk!")], tr=[("tr", "Lık, lık! Süt!"), ("en", "Milk!")]),
+            dict(kind="bread", name="bread", tr_name="Ekmek", word="BREAD",
+                 en=[("en", "Can I have some?", "zip"), ("en", "Yes!"), ("en", "Bread!")],
+                 tr=[("tr", "Bana da?", "zip"), ("tr", "Tabii!"), ("en", "Bread!")]),
+            dict(kind="egg", name="egg", tr_name="Yumurta", word="EGG",
+                 en=[("en", "Thank you, Tosbi!", "zip"), ("en", "An egg!", "zip")],
+                 tr=[("tr", "Teşekkürler Tosbi!", "zip"), ("en", "Egg!", "zip")]),
+        ],
+        summary=dict(word="Breakfast!", en=[("en", "Milk, bread and egg!"), ("en", "Yummy breakfast!")],
+                     tr=[("tr", "Süt, ekmek, yumurta!"), ("en", "Breakfast!")]),
+    ),
 }
 
 INTRO = dict(en=[("en", "Hi friends! I'm Tosbi!")], tr=[("tr", "Merhaba! Ben Tosbi!")])
@@ -133,3 +184,10 @@ FRIEND_HELLO = dict(en=[("en", "Hi Tosbi! I'm Zipzip!", "zip"), ("en", "Me first
 TAKE_TURNS = dict(en=[("en", "Hi Zipzip! Okay!"), ("en", "Let's take turns!")],
                   tr=[("tr", "Tamam Zıpzıp, sırayla!"), ("en", "Take turns!")], word="Take turns!")
 FRIEND_BYE = dict(en=[("en", "Taking turns is fun!", "zip")], tr=[("tr", "Sırayla çok eğlenceli!", "zip")])
+
+
+def friend_lines(seg):
+    """Zıpzıp's hello / lesson / bye lines: per-segment theme (friend_lines) or the default taking-turns lines."""
+    d = dict(hello=FRIEND_HELLO, lesson=TAKE_TURNS, bye=FRIEND_BYE)
+    d.update(seg.get("friend_lines", {}))
+    return d
