@@ -339,3 +339,79 @@ def egg(x, y, r, squash=0.0):
 
 DRAW.update({"bee": bee, "horse": horse, "frog": frog, "fish": fish, "crab": crab, "octopus": octopus,
              "milk": milk, "bread": bread, "egg": egg})
+
+
+# ---- week 2026-11-30: new colors, weather, opposites (original designs)
+def sun(x, y, r, squash=0.0):
+    rays = "".join(f'<path d="M 0 -64 L 12 -90 L -12 -90 Z" fill="#FFB020" stroke="{INK}" stroke-width="4" transform="rotate({a})"/>'
+                   for a in range(0, 360, 45))
+    b = (rays + f'<circle r="58" fill="#FFD93D" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-20" cy="-8" r="7" fill="#3B2A20"/><circle cx="20" cy="-8" r="7" fill="#3B2A20"/>'
+         '<circle cx="-18" cy="-10" r="2.5" fill="#fff"/><circle cx="22" cy="-10" r="2.5" fill="#fff"/>'
+         f'<path d="M -18 14 Q 0 30 18 14" fill="none" stroke="{INK}" stroke-width="5"/>'
+         '<circle cx="-36" cy="10" r="8" fill="#FF9AA2" opacity="0.8"/><circle cx="36" cy="10" r="8" fill="#FF9AA2" opacity="0.8"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def _cloud(fill):
+    return (f'<path d="M -66 20 Q -86 20 -84 -2 Q -80 -26 -54 -22 Q -46 -58 -10 -56 Q 22 -72 42 -40 Q 80 -44 82 -10 Q 90 20 64 22 Z" '
+            f'fill="{fill}" stroke="{INK}" stroke-width="{SW}"/>')
+
+
+def rain(x, y, r, squash=0.0):
+    drops = "".join(f'<path d="M {dx} {dy} Q {dx-10} {dy+18} {dx} {dy+24} Q {dx+10} {dy+18} {dx} {dy} Z" fill="#3C8DE9" stroke="{INK}" stroke-width="3"/>'
+                    for dx, dy in [(-46, 34), (-12, 46), (22, 34), (54, 48), (-30, 70), (6, 78), (40, 72)])
+    b = (drops + _cloud("#DCEBFA") + '<circle cx="-22" cy="-14" r="6" fill="#3B2A20"/><circle cx="16" cy="-14" r="6" fill="#3B2A20"/>'
+         f'<path d="M -10 2 Q -3 10 4 2" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y - r * 0.25, r, squash, b)
+
+
+def snowman(x, y, r, squash=0.0):
+    b = (f'<circle cx="0" cy="36" r="46" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="0" cy="-30" r="34" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -34 -10 Q 0 6 34 -10 L 36 4 Q 0 20 -36 4 Z" fill="#E94B3C" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M 18 0 L 26 34 L 40 30 L 30 -2 Z" fill="#E94B3C" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-12" cy="-38" r="5" fill="#3B2A20"/><circle cx="12" cy="-38" r="5" fill="#3B2A20"/>'
+         f'<path d="M 0 -28 L 22 -24 L 0 -20 Z" fill="#FF8C42" stroke="{INK}" stroke-width="3"/>'
+         '<circle cx="0" cy="26" r="5" fill="#3B2A20"/><circle cx="0" cy="46" r="5" fill="#3B2A20"/>'
+         + "".join(f'<path d="M {sx} {sy-9} L {sx} {sy+9} M {sx-8} {sy-5} L {sx+8} {sy+5} M {sx-8} {sy+5} L {sx+8} {sy-5}" stroke="#8FD3FF" stroke-width="4"/>'
+                   for sx, sy in [(-70, -50), (70, -64), (-76, 30), (74, 20)]))
+    return _sq(x, y, r, squash, b)
+
+
+def big_small(x, y, r, squash=0.0):
+    return ball(x - r * 0.35, y - r * 0.05, r * 0.95, "#E94B3C", squash) + ball(x + r * 0.95, y + r * 0.5, r * 0.4, "#E94B3C", squash)
+
+
+def hot_cold(x, y, r, squash=0.0):
+    steam = "".join(f'<path d="M {sx} -60 Q {sx-10} -76 {sx} -90 Q {sx+10} -104 {sx} -118" fill="none" stroke="#C9C9C9" stroke-width="6"/>' for sx in (-58, -34))
+    b = (steam +
+         f'<path d="M -20 -30 Q 6 -30 4 -4 Q 2 16 -20 14" fill="none" stroke="{INK}" stroke-width="{SW+14}"/>'
+         f'<path d="M -20 -30 Q 6 -30 4 -4 Q 2 16 -20 14" fill="none" stroke="#E94B3C" stroke-width="14"/>'
+         f'<path d="M -86 -48 L -14 -48 L -22 34 Q -50 44 -78 34 Z" fill="#E94B3C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="-50" cy="-48" rx="36" ry="9" fill="#8B5A2B" stroke="{INK}" stroke-width="4"/>'
+         f'<rect x="22" y="-10" width="64" height="58" rx="12" fill="#BFE7FF" stroke="{INK}" stroke-width="{SW}" transform="rotate(-8 54 19)"/>'
+         '<path d="M 34 2 L 50 0" stroke="#fff" stroke-width="7" opacity="0.9"/>'
+         + "".join(f'<path d="M {sx} {sy-8} L {sx} {sy+8} M {sx-7} {sy-4} L {sx+7} {sy+4} M {sx-7} {sy+4} L {sx+7} {sy-4}" stroke="#3C8DE9" stroke-width="3"/>'
+                   for sx, sy in [(80, -34), (100, 4)]))
+    return _sq(x - r * 0.1, y, r * 1.3, squash, b)
+
+
+def fast_slow(x, y, r, squash=0.0):
+    # a little toy car with speed lines (fast) and a smiling snail (slow)
+    b = ('<g transform="translate(-20 -36) scale(0.55)">'
+         f'<path d="M -84 30 L -84 -6 Q -80 -20 -60 -22 L -36 -58 Q -28 -66 -14 -66 L 30 -66 Q 44 -66 52 -56 L 70 -22 Q 88 -18 88 0 L 88 30 Z" fill="#2BB3A3" stroke="{INK}" stroke-width="{SW+2}"/>'
+         f'<path d="M -28 -26 L -12 -52 L 6 -52 L 6 -26 Z" fill="#BFE7FF" stroke="{INK}" stroke-width="5"/>'
+         + _wheel(-46, 32, 22) + _wheel(50, 32, 22) + '</g>'
+         f'<path d="M -96 -50 L -76 -50 M -104 -36 L -80 -36 M -96 -22 L -76 -22" stroke="{INK}" stroke-width="5"/>'
+         f'<path d="M -40 66 Q -40 40 -10 40 L 70 40 Q 86 40 86 56 L 86 66 Z" fill="#FFC8B4" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="30" cy="22" r="32" fill="#C77A2E" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 30 22 m -18 0 a 18 18 0 1 1 18 18 a 10 10 0 1 1 -10 -10" fill="none" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M 72 42 L 70 14 M 82 42 L 88 16" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="70" cy="12" r="5" fill="#3B2A20"/><circle cx="88" cy="14" r="5" fill="#3B2A20"/>')
+    return _sq(x + r * 0.1, y + r * 0.15, r * 1.4, squash, b)
+
+
+DRAW.update({"ball_green": ball_of("#4CC38A"), "ball_purple": ball_of("#9B6BDF"), "ball_orange": ball_of("#F28C28"),
+             "sun": sun, "rain": rain, "snowman": snowman,
+             "big_small": big_small, "hot_cold": hot_cold, "fast_slow": fast_slow})

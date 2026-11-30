@@ -38,6 +38,7 @@ Character: Tosbi, a calm, curious turtle; a surprise pops out of his shell every
 
 ## Engine
 - `python3 pipeline/engine.py OUT v|h seg1,seg2 [--long]` builds video + EN/TR mixes from pipeline/episodes.py.
+- Pair items (e.g. opposites) set `say` (spoken key word), `quiz_word` / `quiz_say` (long-video quiz) in episodes.py.
 - v = vertical Short (one segment, no repetition). h = 16:9 long video (several segments, --long adds 'say it with me' + 'where is the ...?' quiz).
 - Zıpzıp: segment with friend=True + line parts tagged "zip" (see CHARACTERS.md).
 - New content = add a segment to episodes.py (3 items) and, if needed, a drawing to items.py (original designs only).
@@ -70,5 +71,7 @@ The owner wants the channel to grow with new characters and new kinds of stories
   blurred contact shadow on the ground, slightly deeper sky gradient. Same characters, same colors, same format.
 - Apply it to ONE Short only (the Thursday slot, a Tosbi-only episode, not the Zıpzıp one) behind an engine flag
   (e.g. `--style soft3d`); the other two Shorts and the long video stay in the current flat style.
+- Implemented 2026-11-30: `python3 pipeline/engine.py OUT v SEG --style soft3d` (engine.soft3d post-processes each frame's SVG:
+  radial gradient per outlined shape, gradient contact shadow, deeper sky, shaded hills/clouds). First test: ep10 weather.
 - Show the owner a before/after still in the weekly summary, flag it clearly, log it in PERFORMANCE.md, and compare its
   views over the following weeks against the flat Shorts. Switch everything only if it clearly wins.

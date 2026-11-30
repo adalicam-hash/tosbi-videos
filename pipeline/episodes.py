@@ -155,6 +155,61 @@ SEGMENTS = {
         summary=dict(word="Breakfast!", en=[("en", "Milk, bread and egg!"), ("en", "Yummy breakfast!")],
                      tr=[("tr", "Süt, ekmek, yumurta!"), ("en", "Breakfast!")]),
     ),
+    # ---- week 2026-11-30 (data: colors Short = best Short; long videos best per video; vidIQ: opposites Shorts 15-238x)
+    "colors2": dict(
+        word_color=["#2FA36B", "#7B4BC8", "#E86A1C"],
+        items=[
+            dict(kind="ball_green", name="green ball", tr_name="Yeşil top", word="GREEN",
+                 en=[("en", "Wow! A new ball!"), ("en", "Green!")], tr=[("tr", "Vay! Yeşil!"), ("en", "Green!")]),
+            dict(kind="ball_purple", name="purple ball", tr_name="Mor top", word="PURPLE",
+                 en=[("en", "Look, another ball!"), ("en", "Purple!")], tr=[("tr", "Bir tane daha! Mor!"), ("en", "Purple!")]),
+            dict(kind="ball_orange", name="orange ball", tr_name="Turuncu top", word="ORANGE",
+                 en=[("en", "And one more..."), ("en", "Orange!")], tr=[("tr", "Ve... turuncu!"), ("en", "Orange!")]),
+        ],
+        summary=dict(word="3 colors!", en=[("en", "Green, purple, orange!"), ("en", "Three new colors!")],
+                     tr=[("tr", "Yeşil, mor, turuncu!"), ("en", "Three colors!")]),
+    ),
+    "weather": dict(
+        word_color=["#E0A800", "#3C8DE9", "#5AAFE0"],
+        items=[
+            dict(kind="sun", name="sun", tr_name="Güneş", word="SUN",
+                 en=[("en", "It's warm and bright!"), ("en", "The sun!")], tr=[("tr", "Sıcacık! Güneş!"), ("en", "Sun!")]),
+            dict(kind="rain", name="rain", tr_name="Yağmur", word="RAIN",
+                 en=[("en", "Drip, drop, drip, drop!"), ("en", "Rain!")], tr=[("tr", "Damla damla! Yağmur!"), ("en", "Rain!")]),
+            dict(kind="snowman", name="snow", tr_name="Kar", word="SNOW",
+                 en=[("en", "Brrr! It's so cold!"), ("en", "Snow!")], tr=[("tr", "Brrr! Kar yağıyor!"), ("en", "Snow!")]),
+        ],
+        summary=dict(word="Weather!", en=[("en", "Sun, rain and snow!"), ("en", "The weather!")],
+                     tr=[("tr", "Güneş, yağmur, kar!"), ("en", "Weather!")]),
+    ),
+    # Zıpzıp's 3rd episode, theme: patience (waiting). Items are opposite PAIRS -> custom say / quiz lines.
+    "opposites": dict(
+        friend=True,
+        friend_lines=dict(
+            hello=dict(en=[("en", "Hi Tosbi! I'm Zipzip!", "zip"), ("en", "Hurry, hurry, hurry!", "zip")],
+                       tr=[("tr", "Merhaba! Ben Zıpzıp! Çabuk, çabuk!", "zip")]),
+            lesson=dict(en=[("en", "Hi Zipzip! Slow down."), ("en", "Let's wait!")],
+                        tr=[("tr", "Yavaş ol Zıpzıp."), ("en", "Let's wait!")], word="Let's wait!"),
+            bye=dict(en=[("en", "Waiting is not so hard!", "zip")], tr=[("tr", "Beklemek kolaymış!", "zip")]),
+        ),
+        word_color=["#E94B3C", "#E86A1C", "#2BB3A3"],
+        items=[
+            dict(kind="big_small", name="big ball", tr_name="Büyük top", word="BIG &amp; SMALL", say="Big and small!",
+                 quiz_word="BIG", quiz_say="Big!",
+                 en=[("en", "One big, one small!"), ("en", "Big and small!")],
+                 tr=[("tr", "Biri büyük, biri küçük!"), ("en", "Big and small!")]),
+            dict(kind="hot_cold", name="hot cup", tr_name="Sıcak bardak", word="HOT &amp; COLD", say="Hot and cold!",
+                 quiz_word="HOT", quiz_say="Hot!",
+                 en=[("en", "Can I touch it?", "zip"), ("en", "Wait! It's hot!"), ("en", "Hot and cold!")],
+                 tr=[("tr", "Dokunayım mı?", "zip"), ("tr", "Dur! Sıcak!"), ("en", "Hot and cold!")]),
+            dict(kind="fast_slow", name="snail", tr_name="Salyangoz", word="FAST &amp; SLOW", say="Fast and slow!",
+                 quiz_word="SLOW", quiz_say="Slow!",
+                 en=[("en", "Zoom! I'm fast!", "zip"), ("en", "I'm slow."), ("en", "Fast and slow!")],
+                 tr=[("tr", "Vın! Ben hızlıyım!", "zip"), ("tr", "Ben yavaşım."), ("en", "Fast and slow!")]),
+        ],
+        summary=dict(word="Opposites!", en=[("en", "Big, small, hot, cold!"), ("en", "Opposites!")],
+                     tr=[("tr", "Zıt kelimeler!"), ("en", "Opposites!")]),
+    ),
 }
 
 INTRO = dict(en=[("en", "Hi friends! I'm Tosbi!")], tr=[("tr", "Merhaba! Ben Tosbi!")])
@@ -170,12 +225,17 @@ OUTRO = dict(en=[("en", "What will be in my shell tomorrow?"), ("en", "Bye-bye!"
 QUIZ_INTRO = dict(en=[("en", "Let's play a game!")], tr=[("tr", "Hadi oynayalım!")])
 
 
+def say(it):
+    """Spoken key word of an item (pairs like 'Big and small!' set it explicitly)."""
+    return it.get("say") or it["word"].capitalize() + "!"
+
+
 def quiz_q(it):
     return [("en", f"Where is the {it['name']}?")], [("tr", f"{it['tr_name']} nerede?")]
 
 
 def quiz_a(it):
-    w = [("en", it["word"].capitalize() + "!")]
+    w = [("en", it.get("quiz_say") or say(it))]
     return [("en", "There it is!")] + w, [("tr", "İşte orada!")] + w
 
 

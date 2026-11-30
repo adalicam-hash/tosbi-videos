@@ -5,7 +5,7 @@ usage: python3 engine.py OUT_PREFIX LAYOUT(v|h) SEG1[,SEG2...] [--long]
 Outputs: OUT_PREFIX_en.mp4 (video + EN audio), OUT_PREFIX_tr_track.mp3 (full TR mix for YouTube),
          OUT_PREFIX_tr_preview.mp4, OUT_PREFIX_timeline.json
 Models: /home/claude/models/kokoro-v1.0.int8.onnx + voices-v1.0.bin (see FORMAT.md)."""
-import sys, os, io, math, json, hashlib, subprocess, tempfile
+import sys, os, io, math, json, hashlib, subprocess, tempfile, re
 import numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tosbi import tosbi, sparkle, INK
@@ -190,7 +190,7 @@ def build(seg_names, long=False):
             tl.words.append(dict(t=wt, text=it["word"], color=seg["word_color"][i]))
             t = end + 0.4
             if long:
-                key = [("en", it["word"].capitalize() + "!")]
+                key = [("en", E.say(it))]
                 end, wt = tl.place(E.REPEAT["en"] + key, E.REPEAT["tr"] + key, t)
                 tl.words.append(dict(t=wt, text=it["word"], color=seg["word_color"][i]))
                 t = end + 1.3  # pause for the child to repeat
@@ -214,7 +214,7 @@ def build(seg_names, long=False):
                 ae, at = E.quiz_a(it)
                 end, wt = tl.place(ae, at, t)
                 tl.bounces.append((wt, slots[i]))
-                tl.words.append(dict(t=wt, text=it["word"], color=seg["word_color"][i]))
+                tl.words.append(dict(t=wt, text=it.get("quiz_word", it["word"]), color=seg["word_color"][i]))
                 t = end + 0.6
         s = seg["summary"]
         end, wt = tl.place(s["en"], s["tr"], t)
@@ -438,7 +438,8 @@ def frame_svg(tl, L, t):
         if w["t"] <= t:
             cur = w
     if cur and cur["text"]:
-        sz = wsz if len(cur["text"]) <= 6 else int(wsz * 6.5 / len(cur["text"]) + wsz * 0.25)
+        n = len(cur["text"].replace("&amp;", "&"))
+        sz = wsz if n <= 6 else int(wsz * 6.5 / n + wsz * 0.25)
         p.append(text(wx, wy, cur["text"], sz, cur["color"], pop_scale(t, cur["t"])))
     if tl.bye and t >= tl.bye + 0.4:
         for j in range(5):
@@ -452,7 +453,57 @@ def frame_svg(tl, L, t):
         op = (t - (tl.dur - 0.5)) / 0.5
     if op > 0:
         p.append(f'<rect width="{W}" height="{H}" fill="#fff" opacity="{min(1,op):.2f}"/>')
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">{"".join(p)}</svg>'
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">{"".join(p)}</svg>'
+    return soft3d(svg) if STYLE == "soft3d" else svg
+
+
+# ---------------------------------------------------------------- "soft 3D" style (experiment, FORMAT.md 2026-11-23)
+STYLE = os.environ.get("TOSBI_STYLE", "flat")  # set with --style soft3d (env keeps it in worker processes)
+_TAG = re.compile(r'<(circle|ellipse|path|rect)\b([^>]*?)fill="(#[0-9A-Fa-f]{3,6})"([^>]*?stroke="#3B2A20"[^>]*)>')
+
+
+def _rgb(h):
+    h = h.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def _mix(h, to, a):
+    c = _rgb(h)
+    return "#" + "".join(f"{int(round(x + (to - x) * a)):02X}" for x in c)
+
+
+def soft3d(svg):
+    """Turn the flat drawing into a soft 3D look without changing the characters: every outlined shape gets a radial
+    gradient (light top-left, base colour, darker bottom-right rim), soft gradient contact shadow, deeper sky."""
+    cols = {}
+
+    def sub(m):
+        c = _mix(m.group(3), 0, 0)  # normalise to #RRGGBB
+        gid = "g" + c[1:]
+        cols[gid] = c
+        return f'<{m.group(1)}{m.group(2)}fill="url(#{gid})"{m.group(4)}>'
+    svg = _TAG.sub(sub, svg)
+    svg = svg.replace('<ellipse cx="20" cy="4" rx="210" ry="18" fill="#000" opacity="0.12"/>',
+                      '<ellipse cx="20" cy="6" rx="240" ry="30" fill="url(#cshadow)"/>')
+    svg = svg.replace('<stop offset="0" stop-color="#8FD3FF"/>', '<stop offset="0" stop-color="#4FAEF0"/>')
+    svg = svg.replace('fill="#B7E59A"/>', 'fill="url(#hill)"/>')
+    svg = re.sub(r'(<rect x="0" y="[\d.-]+" width="\d+" height="[\d.]+") fill="#9AD67E"/>', r'\1 fill="url(#grass)"/>', svg)
+    svg = svg.replace('" fill="#fff"><circle cx="-60"', '" fill="url(#cloud)"><circle cx="-60"')
+    d = ['<defs>',
+         '<radialGradient id="cshadow"><stop offset="0" stop-color="#1E3A12" stop-opacity="0.38"/>'
+         '<stop offset="0.6" stop-color="#1E3A12" stop-opacity="0.16"/><stop offset="1" stop-color="#1E3A12" stop-opacity="0"/></radialGradient>',
+         '<linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEFB4"/><stop offset="1" stop-color="#9FD884"/></linearGradient>',
+         '<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6DD8B"/><stop offset="1" stop-color="#78C060"/></linearGradient>',
+         '<linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6E9F8"/></linearGradient>']
+    for gid, c in cols.items():
+        d.append(f'<radialGradient id="{gid}" cx="0.4" cy="0.34" r="0.78" fx="0.32" fy="0.24">'
+                 f'<stop offset="0" stop-color="{_mix(c, 255, 0.55)}"/><stop offset="0.22" stop-color="{_mix(c, 255, 0.2)}"/>'
+                 f'<stop offset="0.62" stop-color="{c}"/><stop offset="1" stop-color="{_mix(c, 0, 0.28)}"/></radialGradient>')
+    d.append('</defs>')
+    i = svg.index(">") + 1
+    return svg[:i] + "".join(d) + svg[i:]
 
 
 # ---------------------------------------------------------------- audio
@@ -581,6 +632,9 @@ def main():
         sys.exit(1 if check_lengths() else 0)
     prefix, lay, segs = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
     long = "--long" in sys.argv
+    global STYLE
+    if "--style" in sys.argv:
+        STYLE = os.environ["TOSBI_STYLE"] = sys.argv[sys.argv.index("--style") + 1]
     L = LAYOUTS[lay]
     tl = build(segs, long)
     print(f"duration {tl.dur:.1f}s, chapters {[(round(a,1), n) for a, n in tl.chapters]}", flush=True)

@@ -10,5 +10,6 @@
   Voice: Kokoro af_bella, EN speed 1.0, TR speed 0.98, pitch x1.30 (engine VOICES["zip"]). In episodes.py a line part
   spoken by him has a third element "zip"; a segment with friend=True brings him in (hop in, hello, "Let's take turns!").
   Themes per segment: episodes.py `friend_lines` (hello / lesson / bye) override the default taking-turns lines
-  (engine uses episodes.friend_lines(seg)). Episodes: vehicles/ep05 (taking turns), food/ep08 (sharing, 2026-11-28).
+  (engine uses episodes.friend_lines(seg)). Episodes: vehicles/ep05 (taking turns), food/ep08 (sharing, 2026-11-28),
+  opposites/ep11 (patience / waiting, 2026-12-05).
   Next: at most one new recurring character per month (next earliest: December 2026).

@@ -14,6 +14,12 @@
 - food: milk, bread, egg with Zıpzıp, theme sharing — Short ep08 (2026-11-28), long03
 - long03 (2026-11-29): sounds, sea, food + things
 
+- colors2: green, purple, orange balls — Short ep09 (2026-12-01), long04
+- weather: sun, rain, snow(man) — Short ep10, first "soft 3D" style test (2026-12-03), long04
+- opposites: big/small, hot/cold, fast/slow with Zıpzıp, theme patience — Short ep11 (2026-12-05), long04
+- long04 (2026-12-06): colors, colors2, weather, opposites
+
 # Ideas not yet produced
-body (eyes, nose, mouth), weather (sun, rain, snow),
-toys (teddy, blocks, kite), opposites (big/small), more animal sounds (owl, lion, goat), actions (jump, clap, sleep), more colors (green, purple, orange), opposites quiz, 'name the objects' quiz, bedtime calm episode
+body (eyes, nose, mouth; vidIQ 22x), toys (teddy, blocks, kite), more opposites (up/down, wet/dry, open/closed; vidIQ top outlier),
+more animal sounds (owl, lion, goat), actions (jump, clap, sleep), winter clothes (hat, scarf, gloves), opposites quiz,
+'name the objects' quiz, bedtime calm episode, '50 words' quiz long video (Turkish outlier 52x)

@@ -25,3 +25,20 @@
   breakfast food. Zıpzıp stays at ONE Short (Saturday slot, same as ep05) with a new theme (sharing) so the friend
   experiment keeps the same shape; long03 reuses the best week-2 segment (things). Next week: judge Zıpzıp vs Tosbi-only
   Shorts and long02 vs long01 once Metricool reports 20–29 Nov. Connecting the channel to vidIQ would unlock retention data.
+- 2026-11-30 (week 4): Metricool, last 28 days: 3 subscribers (unchanged since 11 Nov). Daily views reported through
+  25 Nov: 21 Nov 3, 22 Nov 25 (long02 day = best day so far), 23 Nov 6, 24 Nov 2, 25 Nov 1; 93 views in 28 days.
+  Metricool per-video views / watch time / avg view duration still null and traffic sources empty, so per-video views were
+  read from vidIQ public stats (5 credits): Shorts ep01 colors 27, ep06 sounds 17, ep02 animals 14, ep05 vehicles+Zıpzıp 12,
+  ep03 farm 9, ep04 things 9, ep07 sea 2 (4 days), ep08 food+Zıpzıp 0 (2 days); long01 17, long02 25, long03 16 in its first
+  day (vidIQ outlier 3.6x, fastest start on the channel).
+  Suggests: long videos earn more per upload than Shorts (avg 19 vs 11, long03 fastest start) -> keep the Sunday long and the
+  quiz/'say it with me' format. Colors is the best Short topic. Zıpzıp's first Short (12) beat the two Tosbi-only Shorts of
+  that week (9, 9): no sign the friend hurts; ep08 too young to judge. Animal sounds did OK (17) but sea animals weak so far.
+  Still no retention data (Metricool null, channel not connected to vidIQ) -> cannot yet judge whether longer videos keep viewers.
+  vidIQ research (10 credits): opposites Shorts are the strongest outliers now (238x / 26.5M, 35x / 10.9M, several 15-20x,
+  incl. hot & cold, big & small); body parts 22x; "name the daily objects" still 322x. Turkish long-form: 50-word quiz 52x.
+  Changes this week (one experiment only): the owner-approved "soft 3D" style on the Thursday Short (weather, Tosbi-only),
+  everything else flat. Topics: colors2 (green, purple, orange; follows the best Short), weather (sun, rain, snow; December),
+  opposites with Zıpzıp (big/small, hot/cold, fast/slow; theme patience = Zıpzıp's 3rd episode, same Saturday slot).
+  long04 = colors + colors2 + weather + opposites (3:09). Same 18:00 Short / Sunday 10:00 long slots.
+  Next week: compare ep10 (soft3d) vs ep09/ep11 and earlier flat Shorts at equal age; judge ep08 and long03 vs long02.
