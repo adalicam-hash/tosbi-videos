@@ -210,6 +210,58 @@ SEGMENTS = {
         summary=dict(word="Opposites!", en=[("en", "Big, small, hot, cold!"), ("en", "Opposites!")],
                      tr=[("tr", "Zıt kelimeler!"), ("en", "Opposites!")]),
     ),
+    # ---- week 2026-12-07 (data: animal sounds = best Short 32 views; vidIQ: animal-sound / safari-sound Shorts 17-298x,
+    #      cold-weather words trending in December)
+    "zoo": dict(
+        word_color=["#D9822B", "#6B7FA0", "#9A6236"],
+        items=[
+            dict(kind="lion", name="lion", tr_name="Aslan", word="LION",
+                 en=[("en", "Roar! A happy roar!"), ("en", "A lion!")], tr=[("tr", "Hırrr! Aslan!"), ("en", "Lion!")]),
+            dict(kind="elephant", name="elephant", tr_name="Fil", word="ELEPHANT", tr_where="Koca fil nerede?",
+                 en=[("en", "Toot, toot! Look!"), ("en", "An elephant!")], tr=[("tr", "Tuut, tuut! Fil!"), ("en", "Elephant!")]),
+            dict(kind="monkey", name="monkey", tr_name="Maymun", word="MONKEY",
+                 en=[("en", "Ooh, ooh! Aah, aah!"), ("en", "A monkey!")], tr=[("tr", "U, u! A, a! Maymun!"), ("en", "Monkey!")]),
+        ],
+        summary=dict(word="Zoo friends!", en=[("en", "Roar! Toot! Ooh, ooh!"), ("en", "Three zoo friends!")],
+                     tr=[("tr", "Hayvanat bahçesi!"), ("en", "Zoo friends!")]),
+    ),
+    "winter": dict(
+        word_color=["#E94B3C", "#2BB3A3", "#3C8DE9"],
+        items=[
+            dict(kind="coat", name="coat", tr_name="Mont", word="COAT",
+                 en=[("en", "Brrr! It's cold outside!"), ("en", "A coat!")], tr=[("tr", "Brrr! Hava soğuk! Mont!"), ("en", "Coat!")]),
+            dict(kind="scarf", name="scarf", tr_name="Atkı", word="SCARF",
+                 en=[("en", "Nice and warm!"), ("en", "A scarf!")], tr=[("tr", "Sıcacık! Atkı!"), ("en", "Scarf!")]),
+            dict(kind="mittens", name="mittens", tr_name="Eldiven", word="MITTENS", where="Where are the mittens?",
+                 en=[("en", "For my two hands!"), ("en", "Mittens!")], tr=[("tr", "Ellere! Eldiven!"), ("en", "Mittens!")]),
+        ],
+        summary=dict(word="Warm clothes!", en=[("en", "Coat, scarf, mittens!"), ("en", "Warm and cozy!")],
+                     tr=[("tr", "Mont, atkı, eldiven!"), ("en", "Warm and cozy!")]),
+    ),
+    # Zıpzıp's 4th episode, theme: playing together (sharing toys, asking "Can I play too?").
+    "toys": dict(
+        friend=True,
+        friend_lines=dict(
+            hello=dict(en=[("en", "Hi Tosbi! I'm Zipzip!", "zip"), ("en", "I want all the toys!", "zip")],
+                       tr=[("tr", "Merhaba! Ben Zıpzıp! Hepsi benim!", "zip")]),
+            lesson=dict(en=[("en", "Hi Zipzip! Okay!"), ("en", "Let's play together!")],
+                        tr=[("tr", "Tamam, beraber oynayalım!"), ("en", "Play together!")], word="Play together!"),
+            bye=dict(en=[("en", "Playing together is fun!", "zip")], tr=[("tr", "Beraber oynamak güzel!", "zip")]),
+        ),
+        word_color=["#C98B52", "#4CC38A", "#E94B3C"],
+        items=[
+            dict(kind="teddy", name="teddy bear", tr_name="Ayıcık", word="TEDDY BEAR", say="Teddy bear!",
+                 en=[("en", "So soft and cuddly!"), ("en", "A teddy bear!")], tr=[("tr", "Yumuşacık! Ayıcık!"), ("en", "Teddy bear!")]),
+            dict(kind="blocks", name="blocks", tr_name="Bloklar", word="BLOCKS", where="Where are the blocks?",
+                 en=[("en", "Can I play too?", "zip"), ("en", "Yes! Let's build!"), ("en", "Blocks!")],
+                 tr=[("tr", "Ben de?", "zip"), ("tr", "Gel, yapalım!"), ("en", "Blocks!")]),
+            dict(kind="kite", name="kite", tr_name="Uçurtma", word="KITE",
+                 en=[("en", "Thank you, Tosbi!", "zip"), ("en", "Whoosh! Up, up!"), ("en", "A kite!")],
+                 tr=[("tr", "Teşekkürler Tosbi!", "zip"), ("tr", "Vuuu! Uçurtma!"), ("en", "Kite!")]),
+        ],
+        summary=dict(word="3 toys!", en=[("en", "Teddy, blocks and kite!"), ("en", "Three toys!")],
+                     tr=[("tr", "Üç oyuncak!"), ("en", "Three toys!")]),
+    ),
 }
 
 INTRO = dict(en=[("en", "Hi friends! I'm Tosbi!")], tr=[("tr", "Merhaba! Ben Tosbi!")])
@@ -231,7 +283,7 @@ def say(it):
 
 
 def quiz_q(it):
-    return [("en", f"Where is the {it['name']}?")], [("tr", f"{it['tr_name']} nerede?")]
+    return [("en", it.get("where") or f"Where is the {it['name']}?")], [("tr", it.get("tr_where") or f"{it['tr_name']} nerede?")]
 
 
 def quiz_a(it):

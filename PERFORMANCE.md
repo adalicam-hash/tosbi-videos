@@ -42,3 +42,19 @@
   opposites with Zıpzıp (big/small, hot/cold, fast/slow; theme patience = Zıpzıp's 3rd episode, same Saturday slot).
   long04 = colors + colors2 + weather + opposites (3:09). Same 18:00 Short / Sunday 10:00 long slots.
   Next week: compare ep10 (soft3d) vs ep09/ep11 and earlier flat Shorts at equal age; judge ep08 and long03 vs long02.
+- 2026-12-07 (week 5): Metricool, last 28 days (9 Nov–7 Dec): 3 subscribers (unchanged since 11 Nov). Daily views reported
+  through 4 Dec: 195 views since launch. Best days: 29 Nov 38 (long03 day, new record), 22 Nov 25 (long02), 2 Dec 21 (ep09
+  colors2). ep10 weather (soft 3D) launch days 3–4 Dec only 4 + 4. Metricool per-video views / watch time / avg view duration
+  still null and traffic sources empty. vidIQ public Shorts stats (5 credits; lag a few days): ep06 animal sounds 32 (best,
+  2x breakout), ep01 colors 27, ep02 animals 21, ep05 vehicles+Zıpzıp 13, ep04 things 11, ep03 farm 9, ep09 colors2 8,
+  ep07 sea 5, ep08 food+Zıpzıp 3, ep10 weather soft3d 0, ep11 opposites+Zıpzıp 0 (both too young / not yet counted).
+  Suggests: long videos still drive the biggest days (Sundays) -> keep the Sunday long + quiz. Animal sounds overtook colors
+  as the best Short; colors still strong. Sea and breakfast weak. Zıpzıp Shorts mixed (13, 3, 0): no clear win or loss,
+  so no second new character yet. soft 3D: one weak early sample (weather), not enough to judge.
+  vidIQ research (10 credits): animal-sound Shorts still dominate outliers (298x / 71.8M, 252x, safari/zoo sounds 17x,
+  "guess the sound" 17x); cold-weather / winter words trending in December (4–34x). Turkish long-form: 50-word quiz 53x.
+  Changes this week: topics follow the data – zoo animal sounds (lion, elephant, monkey), winter clothes (coat, scarf,
+  mittens; December), toys with Zıpzıp (theme: playing together). ONE experiment continues: soft 3D again on the Thursday
+  Tosbi-only Short (winter) for a 2nd sample; everything else flat. long05 = sounds (best Short) + zoo + winter + toys.
+  Same slots (Metricool best-time curve is generic, our data too small to move them).
+  Next week: compare ep10 + ep13 (soft 3D) vs flat Shorts at equal age; judge long04 vs long03; zoo sounds vs ep06.

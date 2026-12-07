@@ -19,7 +19,12 @@
 - opposites: big/small, hot/cold, fast/slow with Zıpzıp, theme patience — Short ep11 (2026-12-05), long04
 - long04 (2026-12-06): colors, colors2, weather, opposites
 
+- zoo: lion, elephant, monkey (roar, toot, ooh-ooh) — Short ep12 (2026-12-08), long05
+- winter: coat, scarf, mittens — Short ep13, 2nd "soft 3D" style test (2026-12-10), long05
+- toys: teddy bear, blocks, kite with Zıpzıp, theme playing together — Short ep14 (2026-12-12), long05
+- long05 (2026-12-13): sounds, zoo, winter, toys
+
 # Ideas not yet produced
-body (eyes, nose, mouth; vidIQ 22x), toys (teddy, blocks, kite), more opposites (up/down, wet/dry, open/closed; vidIQ top outlier),
-more animal sounds (owl, lion, goat), actions (jump, clap, sleep), winter clothes (hat, scarf, gloves), opposites quiz,
+body (eyes, nose, mouth; vidIQ 22x), more opposites (up/down, wet/dry, open/closed; vidIQ top outlier),
+more animal sounds (owl, goat, pig; 'guess the sound' quiz), actions (jump, clap, sleep), opposites quiz,
 'name the objects' quiz, bedtime calm episode, '50 words' quiz long video (Turkish outlier 52x)

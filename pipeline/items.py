@@ -1,4 +1,5 @@
 """Original item drawings that pop out of Tosbi's shell. Each draws centred at (x, y) with size r."""
+import math
 from tosbi import ball, INK
 
 SW = 6
@@ -415,3 +416,131 @@ def fast_slow(x, y, r, squash=0.0):
 DRAW.update({"ball_green": ball_of("#4CC38A"), "ball_purple": ball_of("#9B6BDF"), "ball_orange": ball_of("#F28C28"),
              "sun": sun, "rain": rain, "snowman": snowman,
              "big_small": big_small, "hot_cold": hot_cold, "fast_slow": fast_slow})
+
+
+# ---- week 2026-12-07: zoo animal sounds, winter clothes, toys (original designs)
+def lion(x, y, r, squash=0.0):
+    mane = "".join(f'<circle cx="{74*math.cos(math.radians(a)):.1f}" cy="{74*math.sin(math.radians(a)):.1f}" r="24" '
+                   f'fill="#D9822B" stroke="{INK}" stroke-width="{SW}"/>' for a in range(0, 360, 30))
+    mane_in = f'<circle r="76" fill="#D9822B"/>'
+    b = (mane + mane_in +
+         f'<circle cx="-40" cy="-42" r="16" fill="#F7C46C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="40" cy="-42" r="16" fill="#F7C46C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle r="56" fill="#F7C46C" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="0" cy="22" rx="30" ry="22" fill="#FFF1D0"/>'
+         '<circle cx="-20" cy="-10" r="8" fill="#3B2A20"/><circle cx="20" cy="-10" r="8" fill="#3B2A20"/>'
+         '<circle cx="-17" cy="-13" r="3" fill="#fff"/><circle cx="23" cy="-13" r="3" fill="#fff"/>'
+         '<path d="M -10 8 L 10 8 L 0 18 Z" fill="#8B4A2B"/>'
+         f'<path d="M 0 18 Q -10 30 -18 24 M 0 18 Q 10 30 18 24" fill="none" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-38" cy="12" r="8" fill="#FF9AA2" opacity="0.7"/><circle cx="38" cy="12" r="8" fill="#FF9AA2" opacity="0.7"/>')
+    return _sq(x, y, r * 0.95, squash, b)
+
+
+def elephant(x, y, r, squash=0.0):
+    b = (f'<ellipse cx="-62" cy="-6" rx="36" ry="48" fill="#A9B8CC" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="62" cy="-6" rx="36" ry="48" fill="#A9B8CC" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-62" cy="-4" rx="22" ry="32" fill="#F4B6C2"/><ellipse cx="62" cy="-4" rx="22" ry="32" fill="#F4B6C2"/>'
+         f'<circle cx="0" cy="-10" r="54" fill="#A9B8CC" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -16 20 Q -20 60 0 76 Q 22 90 40 72 L 30 62 Q 18 72 10 62 Q 4 50 16 22 Z" fill="#A9B8CC" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -2 44 L 12 46 M -4 56 L 8 60" stroke="{INK}" stroke-width="3"/>'
+         '<circle cx="-22" cy="-20" r="8" fill="#3B2A20"/><circle cx="22" cy="-20" r="8" fill="#3B2A20"/>'
+         '<circle cx="-19" cy="-23" r="3" fill="#fff"/><circle cx="25" cy="-23" r="3" fill="#fff"/>'
+         '<circle cx="-36" cy="6" r="8" fill="#FF9AA2" opacity="0.7"/><circle cx="36" cy="6" r="8" fill="#FF9AA2" opacity="0.7"/>'
+         f'<path d="M -30 22 Q -24 30 -16 26" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def monkey(x, y, r, squash=0.0):
+    b = (f'<circle cx="-62" cy="-4" r="24" fill="#9A6236" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="62" cy="-4" r="24" fill="#9A6236" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-62" cy="-4" r="13" fill="#F2C9A0"/><circle cx="62" cy="-4" r="13" fill="#F2C9A0"/>'
+         f'<circle r="62" fill="#9A6236" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M -44 -6 Q -40 -42 -12 -34 Q 0 -44 12 -34 Q 40 -42 44 -6 Q 52 52 0 54 Q -52 52 -44 -6 Z" fill="#F2C9A0"/>'
+         '<circle cx="-18" cy="-14" r="8" fill="#3B2A20"/><circle cx="18" cy="-14" r="8" fill="#3B2A20"/>'
+         '<circle cx="-15" cy="-17" r="3" fill="#fff"/><circle cx="21" cy="-17" r="3" fill="#fff"/>'
+         '<circle cx="-6" cy="6" r="3" fill="#6B3E1E"/><circle cx="6" cy="6" r="3" fill="#6B3E1E"/>'
+         f'<path d="M -20 22 Q 0 40 20 22" fill="none" stroke="{INK}" stroke-width="5"/>'
+         f'<path d="M -6 -62 Q 0 -80 12 -70" fill="none" stroke="{INK}" stroke-width="5"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def coat(x, y, r, squash=0.0):
+    b = (f'<path d="M -40 -62 L -84 -30 L -96 52 L -66 58 L -58 0 L -56 74 L 56 74 L 58 0 L 66 58 L 96 52 L 84 -30 L 40 -62 Z" '
+         f'fill="#E94B3C" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -40 -62 L 0 -30 L 40 -62 L 26 -72 L 0 -52 L -26 -72 Z" fill="#FFE6B0" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 0 -30 L 0 74" stroke="{INK}" stroke-width="4"/>'
+         + "".join(f'<circle cx="14" cy="{cy}" r="7" fill="#FFD93D" stroke="{INK}" stroke-width="3"/>' for cy in (-8, 22, 52))
+         + f'<path d="M -50 30 L -24 30 L -24 50 L -50 50 Z" fill="#C93A2E" stroke="{INK}" stroke-width="3"/>'
+         f'<path d="M -96 52 L -66 58 L -64 70 L -98 64 Z" fill="#FFE6B0" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M 96 52 L 66 58 L 64 70 L 98 64 Z" fill="#FFE6B0" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r * 0.95, squash, b)
+
+
+def scarf(x, y, r, squash=0.0):
+    stripes = "".join(f'<path d="M {-70+i*28} -36 L {-58+i*28} -36 L {-58+i*28} -2 L {-70+i*28} -2 Z" fill="#fff" opacity="0.85"/>' for i in range(5))
+    b = (f'<path d="M 20 -10 L 52 70 L 22 76 L -2 0 Z" fill="#2BB3A3" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M 30 18 L 40 44 L 32 46 L 22 20 Z" fill="#fff" opacity="0.85"/>'
+         + "".join(f'<path d="M {24+k*7} 76 L {22+k*7} 94" stroke="{INK}" stroke-width="4"/>' for k in range(5))
+         + f'<path d="M -84 -40 Q 0 -60 84 -40 L 84 0 Q 0 -20 -84 0 Z" fill="#2BB3A3" stroke="{INK}" stroke-width="{SW}"/>'
+         + stripes
+         + f'<path d="M -84 -40 Q -100 -20 -84 0" fill="#2BB3A3" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 84 -40 Q 100 -20 84 0" fill="#2BB3A3" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="14" cy="-14" r="18" fill="#26A091" stroke="{INK}" stroke-width="{SW}"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def _mitten(dx, flip):
+    s = -1 if flip else 1
+    return (f'<g transform="translate({dx} 0) scale({s} 1)">'
+            f'<path d="M -30 40 L -32 -30 Q -30 -70 2 -70 Q 34 -70 32 -30 L 32 0 Q 52 -12 54 6 Q 54 22 32 34 L 30 40 Z" '
+            f'fill="#3C8DE9" stroke="{INK}" stroke-width="{SW}"/>'
+            f'<rect x="-36" y="36" width="72" height="26" rx="10" fill="#fff" stroke="{INK}" stroke-width="{SW}"/>'
+            '<path d="M 0 -48 L 0 -16 M -14 -40 L 14 -24 M -14 -24 L 14 -40" stroke="#fff" stroke-width="5"/></g>')
+
+
+def mittens(x, y, r, squash=0.0):
+    b = f'<path d="M -50 60 Q 0 96 50 60" fill="none" stroke="#FFD93D" stroke-width="5"/>' + _mitten(-50, True) + _mitten(50, False)
+    return _sq(x, y, r, squash, b)
+
+
+def teddy(x, y, r, squash=0.0):
+    b = (f'<circle cx="-42" cy="-62" r="20" fill="#C98B52" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="42" cy="-62" r="20" fill="#C98B52" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-42" cy="-62" r="10" fill="#F2C9A0"/><circle cx="42" cy="-62" r="10" fill="#F2C9A0"/>'
+         f'<ellipse cx="0" cy="54" rx="50" ry="40" fill="#C98B52" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="0" cy="58" rx="28" ry="24" fill="#F2C9A0"/>'
+         f'<ellipse cx="-56" cy="40" rx="16" ry="24" fill="#C98B52" stroke="{INK}" stroke-width="{SW}" transform="rotate(30 -56 40)"/>'
+         f'<ellipse cx="56" cy="40" rx="16" ry="24" fill="#C98B52" stroke="{INK}" stroke-width="{SW}" transform="rotate(-30 56 40)"/>'
+         f'<circle cx="0" cy="-22" r="50" fill="#C98B52" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="0" cy="-6" rx="22" ry="17" fill="#F2C9A0"/>'
+         '<ellipse cx="0" cy="-14" rx="8" ry="6" fill="#3B2A20"/>'
+         f'<path d="M 0 -8 Q -8 6 -14 2 M 0 -8 Q 8 6 14 2" fill="none" stroke="{INK}" stroke-width="3"/>'
+         '<circle cx="-18" cy="-32" r="7" fill="#3B2A20"/><circle cx="18" cy="-32" r="7" fill="#3B2A20"/>'
+         '<circle cx="-16" cy="-34" r="2.5" fill="#fff"/><circle cx="20" cy="-34" r="2.5" fill="#fff"/>'
+         f'<path d="M -18 16 L 18 16 L 0 30 Z" fill="#E94B3C" stroke="{INK}" stroke-width="3"/>')
+    return _sq(x, y - r * 0.1, r * 0.95, squash, b)
+
+
+def blocks(x, y, r, squash=0.0):
+    def blk(bx, by, s, col, letter):
+        return (f'<rect x="{bx-s/2}" y="{by-s/2}" width="{s}" height="{s}" rx="8" fill="{col}" stroke="{INK}" stroke-width="{SW}"/>'
+                f'<text x="{bx}" y="{by+s*0.2}" font-family="Poppins" font-weight="bold" '
+                f'font-size="{s*0.6:.0f}" text-anchor="middle" fill="#fff" stroke="{INK}" stroke-width="3">{letter}</text>')
+    b = blk(-40, 44, 76, "#E94B3C", "A") + blk(40, 44, 76, "#3C8DE9", "B") + blk(0, -34, 76, "#4CC38A", "C")
+    return _sq(x, y, r, squash, b)
+
+
+def kite(x, y, r, squash=0.0):
+    bows = "".join(f'<path d="M {bx-10} {by-8} L {bx+10} {by+8} L {bx+10} {by-8} L {bx-10} {by+8} Z" fill="{c}" stroke="{INK}" stroke-width="3"/>'
+                   for bx, by, c in [(18, 92, "#E94B3C"), (40, 112, "#FFD93D"), (64, 124, "#3C8DE9")])
+    b = (f'<path d="M 0 68 Q 6 90 18 92 Q 30 96 40 112 Q 52 126 64 124" fill="none" stroke="{INK}" stroke-width="3"/>' + bows +
+         f'<path d="M 0 -78 L 56 -6 L 0 68 L -56 -6 Z" fill="#FFD93D" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M 0 -78 L 56 -6 L 0 -6 Z" fill="#E94B3C"/><path d="M 0 68 L -56 -6 L 0 -6 Z" fill="#E94B3C"/>'
+         f'<path d="M 0 -78 L 56 -6 L 0 68 L -56 -6 Z M 0 -78 L 0 68 M -56 -6 L 56 -6" fill="none" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-14" cy="-34" r="5" fill="#3B2A20"/><circle cx="14" cy="-34" r="5" fill="#3B2A20"/>'
+         f'<path d="M -10 -22 Q 0 -12 10 -22" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y - r * 0.2, r, squash, b)
+
+
+DRAW.update({"lion": lion, "elephant": elephant, "monkey": monkey, "coat": coat, "scarf": scarf, "mittens": mittens,
+             "teddy": teddy, "blocks": blocks, "kite": kite})
