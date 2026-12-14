@@ -58,3 +58,23 @@
   Tosbi-only Short (winter) for a 2nd sample; everything else flat. long05 = sounds (best Short) + zoo + winter + toys.
   Same slots (Metricool best-time curve is generic, our data too small to move them).
   Next week: compare ep10 + ep13 (soft 3D) vs flat Shorts at equal age; judge long04 vs long03; zoo sounds vs ep06.
+- 2026-12-14 (week 6): Metricool, last 28 days (16 Nov–13 Dec): 3 subscribers (unchanged since 11 Nov). Daily views reported
+  through 11 Dec (12–13 Dec and 30 Nov not reported): 283 views in 28 days. New records: 11 Dec 40 (no upload that day),
+  8 Dec 35 (ep12 zoo sounds launch), 10 Dec 16 (ep13 winter). 8–11 Dec = 96 views in 4 days vs 37 for 1–4 Dec.
+  Metricool per-video views / watch time / avg view duration still empty ("all videos" and "published in range" return no rows).
+  vidIQ public Shorts stats (5 credits): ep06 animal sounds 138 (8.6x breakout, up from 32 a week ago -> it is being
+  recommended now, likely the 11 Dec spike), ep09 colors2 29, ep01 colors 28, ep02 animals 25, ep12 zoo sounds 20 in 6 days
+  (1.25x, best start of last week), ep05 vehicles+Zıpzıp 17, ep04 things 13, ep03 farm 11, ep10 weather soft3d 9, ep13 winter
+  soft3d 8, ep07 sea 7, ep08 food+Zıpzıp 6, ep11 opposites+Zıpzıp 5, ep14 toys+Zıpzıp 4 (2 days).
+  Suggests: ANIMAL SOUNDS is clearly the winning topic (best 2 Shorts of all time + best recent start). soft 3D lost both
+  samples (9 and 8 vs 29 and 20 for the flat Tosbi-only Shorts of the same weeks) -> end the test, stay flat. Zıpzıp
+  Shorts are the weakest (17, 6, 5, 4) but all had non-animal topics; we cannot yet tell friend vs topic.
+  vidIQ research (10 credits): "guess the animal sound" Shorts are the top outliers this month (194x, 231x farm-sounds song,
+  11x "Guess animal sounds: moo, oink, baa, quack", 4–4.5x guess-the-farm-sound); "What sound does a goat make?" 4x.
+  Turkish long-form: 50-word English quiz still 55x.
+  Changes this week: all three topics are animal sounds. ONE new experiment: the "guess the sound" format (sound clue +
+  "?" bubble first, then the reveal) on the Tuesday Short (cow, duck, pig); Thursday = normal format (goat, donkey, mouse)
+  as the control; Saturday = Zıpzıp in an animal-sound topic for the first time (forest: bird, owl, squirrel; theme
+  patience / being quiet) to separate the friend effect from the topic effect. soft 3D stopped. No new character (data
+  does not call for one). long06 = sounds (ep06, best Short) + guess + sounds2 + forest. Same slots.
+  Next week: guess (ep15) vs normal (ep16) at equal age; Zıpzıp forest (ep17) vs ep16; long06 vs long05.

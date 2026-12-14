@@ -183,6 +183,14 @@ def build(seg_names, long=False):
         t = end + 0.4
         slots = []
         for i, it in enumerate(seg["items"]):
+            if it.get("guess"):  # "guess the sound" (2026-12-14): sound clue + "?" bubble first, then the reveal
+                g = it["guess"]
+                b0 = t
+                end, wt = tl.place(g["en"], g["tr"], t + 0.3)
+                tl.words.append(dict(t=wt, text="Who is it?", color="#7B4BC8"))
+                t = end + 1.4  # thinking time for the child
+                tl.bubbles.append((b0, t))
+                tl.words.append(dict(t=t, text="", color="#000"))
             tl.pops.append(dict(t=t, slot=i, kind=it["kind"], clear=None))
             slots.append(len(tl.pops) - 1)
             t += 0.7
@@ -604,6 +612,8 @@ def all_lines():
     for name, seg in E.SEGMENTS.items():
         for it in seg["items"]:
             yield f"{name}/{it['name']}", it["en"], it["tr"]
+            if it.get("guess"):
+                yield f"{name}/guess {it['name']}", it["guess"]["en"], it["guess"]["tr"]
             yield f"{name}/quiz-q {it['name']}", *E.quiz_q(it)
             yield f"{name}/quiz-a {it['name']}", *E.quiz_a(it)
         yield f"{name}/summary", seg["summary"]["en"], seg["summary"]["tr"]

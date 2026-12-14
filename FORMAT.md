@@ -77,3 +77,11 @@ The owner wants the channel to grow with new characters and new kinds of stories
 - Show the owner a before/after still in the weekly summary, flag it clearly, log it in PERFORMANCE.md, and compare its
   views over the following weeks against the flat Shorts. Switch everything only if it clearly wins.
 - 2026-12-07: 2nd sample — ep13 winter (Thursday, Tosbi-only) also in soft 3D; all other videos flat.
+- 2026-12-14: test ENDED. Both soft-3D Shorts (ep10 9 views, ep13 8) trailed the flat Tosbi-only Shorts of their weeks
+  (29, 20) -> everything stays flat. The `--style soft3d` flag stays in the engine but is not used.
+
+## "Guess the sound" format (2026-12-14, experiment)
+- Item key `guess=dict(en=[..., ("en", "Who is it?")], tr=[..., ("en", "Who is it?")])` in episodes.py: before the pop, Tosbi
+  gives the sound clue with the "?" thinking bubble and the words "Who is it?" on screen, waits ~1.4 s, then the shell pops
+  and the reveal line names the animal (event-first still holds for the key word). First use: ep15 (cow, duck, pig).
+- Compare against the normal-format animal-sound Short of the same week (ep16) before using it more widely.

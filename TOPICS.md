@@ -24,7 +24,12 @@
 - toys: teddy bear, blocks, kite with Zıpzıp, theme playing together — Short ep14 (2026-12-12), long05
 - long05 (2026-12-13): sounds, zoo, winter, toys
 
+- guess: cow, duck, pig — Short ep15, first "guess the sound" format (sound clue + ? bubble, then reveal) (2026-12-15), long06
+- sounds2: goat, donkey, mouse (maa, hee-haw, squeak) — Short ep16 (2026-12-17), long06
+- forest: bird, owl, squirrel with Zıpzıp, theme being quiet / patience — Short ep17 (2026-12-19), long06
+- long06 (2026-12-20): sounds, guess, sounds2, forest
+
 # Ideas not yet produced
 body (eyes, nose, mouth; vidIQ 22x), more opposites (up/down, wet/dry, open/closed; vidIQ top outlier),
-more animal sounds (owl, goat, pig; 'guess the sound' quiz), actions (jump, clap, sleep), opposites quiz,
+more 'guess the sound' (if ep15 wins: wild animals, pets, vehicles), actions (jump, clap, sleep), opposites quiz,
 'name the objects' quiz, bedtime calm episode, '50 words' quiz long video (Turkish outlier 52x)

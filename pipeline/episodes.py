@@ -262,6 +262,62 @@ SEGMENTS = {
         summary=dict(word="3 toys!", en=[("en", "Teddy, blocks and kite!"), ("en", "Three toys!")],
                      tr=[("tr", "Üç oyuncak!"), ("en", "Three toys!")]),
     ),
+    # ---- week 2026-12-14 (data: ep06 animal sounds 138 views / 8.6x breakout, zoo sounds best start of last week;
+    #      vidIQ: "guess the animal sound" Shorts 11-231x). ONE experiment: the "guess the sound" format (item.guess):
+    #      sound clue + "?" bubble first, then the shell pops and reveals the animal.
+    "guess": dict(
+        word_color=["#8B5E3C", "#E0A800", "#E86A8E"],
+        items=[
+            dict(kind="cow", name="cow", tr_name="İnek", word="COW",
+                 guess=dict(en=[("en", "Listen! Moo, moo!"), ("en", "Who is it?")], tr=[("tr", "Dinle! Mö, mö!"), ("en", "Who is it?")]),
+                 en=[("en", "Yes! Look!"), ("en", "A cow!")], tr=[("tr", "Evet! İnek!"), ("en", "Cow!")]),
+            dict(kind="duck", name="duck", tr_name="Ördek", word="DUCK",
+                 guess=dict(en=[("en", "Listen! Quack, quack!"), ("en", "Who is it?")], tr=[("tr", "Dinle! Vak, vak!"), ("en", "Who is it?")]),
+                 en=[("en", "Yes! You got it!"), ("en", "A duck!")], tr=[("tr", "Bildin! Ördek!"), ("en", "Duck!")]),
+            dict(kind="pig", name="pig", tr_name="Domuz", word="PIG",
+                 guess=dict(en=[("en", "Listen! Oink, oink!"), ("en", "Who is it?")], tr=[("tr", "Dinle! Hort, hort!"), ("en", "Who is it?")]),
+                 en=[("en", "Hooray! Look!"), ("en", "A pig!")], tr=[("tr", "Yaşasın! Domuz!"), ("en", "Pig!")]),
+        ],
+        summary=dict(word="Great job!", en=[("en", "Moo! Quack! Oink!"), ("en", "Great job!")],
+                     tr=[("tr", "Hepsini bildin!"), ("en", "Great job!")]),
+    ),
+    "sounds2": dict(
+        word_color=["#9A7B4F", "#6B7FA0", "#8A8FA0"],
+        items=[
+            dict(kind="goat", name="goat", tr_name="Keçi", word="GOAT",
+                 en=[("en", "Maa, maa! Look!"), ("en", "A goat!")], tr=[("tr", "Mee, mee! Keçi!"), ("en", "Goat!")]),
+            dict(kind="donkey", name="donkey", tr_name="Eşek", word="DONKEY",
+                 en=[("en", "Hee-haw! Hee-haw!"), ("en", "A donkey!")], tr=[("tr", "Aiii, aiii! Eşek!"), ("en", "Donkey!")]),
+            dict(kind="mouse", name="mouse", tr_name="Fare", word="MOUSE",
+                 en=[("en", "Squeak, squeak, squeak!"), ("en", "A mouse!")], tr=[("tr", "Vık, vık! Fare!"), ("en", "Mouse!")]),
+        ],
+        summary=dict(word="Animal sounds!", en=[("en", "Maa! Hee-haw! Squeak!"), ("en", "Three animal friends!")],
+                     tr=[("tr", "Üç hayvan arkadaş!"), ("en", "Animal friends!")]),
+    ),
+    # Zıpzıp's 5th episode, theme: patience / being quiet in the forest (so the animals come out).
+    "forest": dict(
+        friend=True,
+        friend_lines=dict(
+            hello=dict(en=[("en", "Hi Tosbi! I'm Zipzip!", "zip"), ("en", "Hello, forest!", "zip")],
+                       tr=[("tr", "Merhaba! Ben Zıpzıp! Selam orman!", "zip")]),
+            lesson=dict(en=[("en", "Hi Zipzip! Shh..."), ("en", "Let's be quiet!")],
+                        tr=[("tr", "Şşş, Zıpzıp."), ("en", "Let's be quiet!")], word="Shh... quiet!"),
+            bye=dict(en=[("en", "Being quiet is fun!", "zip")], tr=[("tr", "Sessiz olmak güzel!", "zip")]),
+        ),
+        word_color=["#2F8FD8", "#8A6A4F", "#D9823B"],
+        items=[
+            dict(kind="bird", name="bird", tr_name="Kuş", word="BIRD",
+                 en=[("en", "Tweet, tweet, tweet!"), ("en", "A bird!")], tr=[("tr", "Cik, cik! Kuş!"), ("en", "Bird!")]),
+            dict(kind="owl", name="owl", tr_name="Baykuş", word="OWL",
+                 en=[("en", "Can I shout?", "zip"), ("en", "Shh! Hoo, hoo!"), ("en", "An owl!")],
+                 tr=[("tr", "Bağırayım mı?", "zip"), ("tr", "Şşş! Hu, hu!"), ("en", "Owl!")]),
+            dict(kind="squirrel", name="squirrel", tr_name="Sincap", word="SQUIRREL",
+                 en=[("en", "I can wait!", "zip"), ("en", "Nibble, nibble!"), ("en", "A squirrel!")],
+                 tr=[("tr", "Bekleyebilirim!", "zip"), ("tr", "Kıtır kıtır!"), ("en", "Squirrel!")]),
+        ],
+        summary=dict(word="Forest friends!", en=[("en", "Tweet! Hoo! Nibble!"), ("en", "Forest friends!")],
+                     tr=[("tr", "Orman arkadaşları!"), ("en", "Forest friends!")]),
+    ),
 }
 
 INTRO = dict(en=[("en", "Hi friends! I'm Tosbi!")], tr=[("tr", "Merhaba! Ben Tosbi!")])

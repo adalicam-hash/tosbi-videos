@@ -544,3 +544,106 @@ def kite(x, y, r, squash=0.0):
 
 DRAW.update({"lion": lion, "elephant": elephant, "monkey": monkey, "coat": coat, "scarf": scarf, "mittens": mittens,
              "teddy": teddy, "blocks": blocks, "kite": kite})
+
+
+# ---- week 2026-12-14: guess the sound (pig), more animal sounds (goat, donkey, mouse), forest with Zıpzıp (original designs)
+def _eyes(y=-14, dx=22, r=8):
+    return (f'<circle cx="{-dx}" cy="{y}" r="{r}" fill="#3B2A20"/><circle cx="{dx}" cy="{y}" r="{r}" fill="#3B2A20"/>'
+            f'<circle cx="{-dx+3}" cy="{y-3}" r="3" fill="#fff"/><circle cx="{dx+3}" cy="{y-3}" r="3" fill="#fff"/>')
+
+
+def _cheeks(y=8, dx=40):
+    return f'<circle cx="{-dx}" cy="{y}" r="8" fill="#FF9AA2" opacity="0.7"/><circle cx="{dx}" cy="{y}" r="8" fill="#FF9AA2" opacity="0.7"/>'
+
+
+def pig(x, y, r, squash=0.0):
+    b = (f'<path d="M -50 -40 L -58 -84 L -18 -58 Z" fill="#F7A8B8" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 50 -40 L 58 -84 L 18 -58 Z" fill="#F7A8B8" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle r="66" fill="#F9B9C6" stroke="{INK}" stroke-width="{SW}"/>' + _eyes(-18) + _cheeks(14, 44) +
+         f'<ellipse cx="0" cy="16" rx="26" ry="18" fill="#F48FA6" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-9" cy="16" rx="5" ry="7" fill="#B5546A"/><ellipse cx="9" cy="16" rx="5" ry="7" fill="#B5546A"/>'
+         f'<path d="M -12 44 Q 0 52 12 44" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def goat(x, y, r, squash=0.0):
+    b = (f'<path d="M -22 -50 Q -40 -96 -64 -86 Q -44 -80 -36 -48 Z" fill="#C9B28A" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M 22 -50 Q 40 -96 64 -86 Q 44 -80 36 -48 Z" fill="#C9B28A" stroke="{INK}" stroke-width="4"/>'
+         f'<ellipse cx="-64" cy="-14" rx="28" ry="12" fill="#F1EDE4" stroke="{INK}" stroke-width="{SW}" transform="rotate(25 -64 -14)"/>'
+         f'<ellipse cx="64" cy="-14" rx="28" ry="12" fill="#F1EDE4" stroke="{INK}" stroke-width="{SW}" transform="rotate(-25 64 -14)"/>'
+         f'<path d="M -46 -30 Q -48 -64 0 -64 Q 48 -64 46 -30 L 34 40 Q 0 66 -34 40 Z" fill="#F1EDE4" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -14 52 Q 0 92 14 52 Z" fill="#D8CFC0" stroke="{INK}" stroke-width="4"/>' + _eyes(-22, 20) + _cheeks(8, 34) +
+         '<ellipse cx="-8" cy="24" rx="4" ry="6" fill="#6B5A4E"/><ellipse cx="8" cy="24" rx="4" ry="6" fill="#6B5A4E"/>'
+         f'<path d="M -10 38 Q 0 46 10 38" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def donkey(x, y, r, squash=0.0):
+    b = (f'<ellipse cx="-30" cy="-76" rx="14" ry="40" fill="#9AA0A8" stroke="{INK}" stroke-width="{SW}" transform="rotate(-15 -30 -76)"/>'
+         f'<ellipse cx="30" cy="-76" rx="14" ry="40" fill="#9AA0A8" stroke="{INK}" stroke-width="{SW}" transform="rotate(15 30 -76)"/>'
+         '<ellipse cx="-30" cy="-76" rx="6" ry="26" fill="#F4B6C2" transform="rotate(-15 -30 -76)"/>'
+         '<ellipse cx="30" cy="-76" rx="6" ry="26" fill="#F4B6C2" transform="rotate(15 30 -76)"/>'
+         f'<ellipse cx="0" cy="-10" rx="50" ry="60" fill="#9AA0A8" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="0" cy="36" rx="38" ry="28" fill="#E6E2DA" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-13" cy="34" rx="5" ry="7" fill="#4A4A4A"/><ellipse cx="13" cy="34" rx="5" ry="7" fill="#4A4A4A"/>'
+         '<path d="M -10 -66 Q 0 -50 10 -66 Q 0 -78 -10 -66 Z" fill="#4A4A4A"/>' + _eyes(-20, 20) + _cheeks(10, 36) +
+         f'<path d="M -12 52 Q 0 58 12 52" fill="none" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def mouse(x, y, r, squash=0.0):
+    b = (f'<path d="M 50 40 Q 96 40 88 76 Q 82 92 66 84" fill="none" stroke="#E08AA0" stroke-width="6"/>'
+         f'<circle cx="-46" cy="-46" r="34" fill="#C7C9D1" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<circle cx="46" cy="-46" r="34" fill="#C7C9D1" stroke="{INK}" stroke-width="{SW}"/>'
+         '<circle cx="-46" cy="-46" r="20" fill="#F7B8C6"/><circle cx="46" cy="-46" r="20" fill="#F7B8C6"/>'
+         f'<ellipse cx="0" cy="6" rx="56" ry="54" fill="#C7C9D1" stroke="{INK}" stroke-width="{SW}"/>' + _eyes(-6, 20) + _cheeks(16, 36) +
+         '<circle cx="0" cy="16" r="8" fill="#F48FA6"/>'
+         f'<path d="M -8 28 Q 0 36 8 28 M -16 14 L -52 6 M -16 20 L -50 24 M 16 14 L 52 6 M 16 20 L 50 24" fill="none" stroke="{INK}" stroke-width="3"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def bird(x, y, r, squash=0.0):
+    b = (f'<path d="M 40 10 Q 92 -10 86 30 Q 70 44 46 36 Z" fill="#2F8FD8" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M -6 -60 Q 4 -84 16 -62 Q 24 -80 30 -56" fill="#2F8FD8" stroke="{INK}" stroke-width="4"/>'
+         f'<circle cy="0" r="60" fill="#5BB6F0" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-4" cy="26" rx="36" ry="28" fill="#FFF4E0"/>'
+         f'<path d="M -14 34 Q 6 20 26 34 Q 6 46 -14 34 Z" fill="#7FC4F2" stroke="{INK}" stroke-width="4"/>' + _eyes(-16, 20) +
+         f'<path d="M -10 -2 L 10 -2 L 0 14 Z" fill="#FFB02E" stroke="{INK}" stroke-width="3"/>' + _cheeks(4, 38) +
+         f'<path d="M -16 58 L -20 76 M -8 58 L -4 76 M 10 58 L 6 76 M 18 58 L 22 76" stroke="#FFB02E" stroke-width="5"/>')
+    return _sq(x, y - r * 0.1, r, squash, b)
+
+
+def owl(x, y, r, squash=0.0):
+    b = (f'<path d="M -54 -46 L -48 -86 L -20 -60 Z" fill="#8A6A4F" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 54 -46 L 48 -86 L 20 -60 Z" fill="#8A6A4F" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="-62" cy="16" rx="18" ry="40" fill="#6E513A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="62" cy="16" rx="18" ry="40" fill="#6E513A" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="0" cy="0" rx="60" ry="70" fill="#8A6A4F" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="0" cy="34" rx="34" ry="30" fill="#E9D3B4"/>'
+         '<path d="M -14 24 Q -8 30 -2 24 M 2 36 Q 8 42 14 36 M -14 46 Q -8 52 -2 46" fill="none" stroke="#B89878" stroke-width="3"/>'
+         f'<circle cx="-24" cy="-18" r="22" fill="#FFF4E0" stroke="{INK}" stroke-width="4"/>'
+         f'<circle cx="24" cy="-18" r="22" fill="#FFF4E0" stroke="{INK}" stroke-width="4"/>' + _eyes(-18, 24, 10) +
+         f'<path d="M -8 0 L 8 0 L 0 14 Z" fill="#FFB02E" stroke="{INK}" stroke-width="3"/>')
+    return _sq(x, y, r, squash, b)
+
+
+def squirrel(x, y, r, squash=0.0):
+    b = (f'<path d="M 20 56 Q 120 64 112 -20 Q 106 -96 46 -92 Q 20 -88 34 -64 Q 70 -60 66 -20 Q 62 20 20 30 Z" fill="#D9823B" stroke="{INK}" stroke-width="{SW}"/>'
+         '<path d="M 56 -74 Q 96 -60 92 -14 Q 88 26 50 40" fill="none" stroke="#F2B27A" stroke-width="10"/>'
+         f'<path d="M -46 -36 L -50 -78 L -20 -54 Z" fill="#C46F2E" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<path d="M 22 -40 L 28 -80 L 0 -56 Z" fill="#C46F2E" stroke="{INK}" stroke-width="{SW}"/>'
+         f'<ellipse cx="-12" cy="0" rx="50" ry="56" fill="#C46F2E" stroke="{INK}" stroke-width="{SW}"/>'
+         '<ellipse cx="-12" cy="22" rx="30" ry="30" fill="#F6DDBF"/>'
+         '<circle cx="-30" cy="-14" r="8" fill="#3B2A20"/><circle cx="6" cy="-14" r="8" fill="#3B2A20"/>'
+         '<circle cx="-27" cy="-17" r="3" fill="#fff"/><circle cx="9" cy="-17" r="3" fill="#fff"/>'
+         '<ellipse cx="-12" cy="2" rx="6" ry="4" fill="#3B2A20"/>'
+         f'<path d="M -20 10 Q -12 16 -4 10" fill="none" stroke="{INK}" stroke-width="4"/>'
+         '<circle cx="-44" cy="6" r="7" fill="#FF9AA2" opacity="0.7"/><circle cx="20" cy="6" r="7" fill="#FF9AA2" opacity="0.7"/>'
+         f'<ellipse cx="-12" cy="52" rx="14" ry="17" fill="#B7793A" stroke="{INK}" stroke-width="4"/>'
+         f'<path d="M -28 42 Q -12 26 4 42 Z" fill="#6B4A2B" stroke="{INK}" stroke-width="4"/><path d="M -12 32 L -10 24" stroke="{INK}" stroke-width="4"/>'
+         f'<ellipse cx="-30" cy="50" rx="10" ry="8" fill="#C46F2E" stroke="{INK}" stroke-width="4"/>'
+         f'<ellipse cx="6" cy="50" rx="10" ry="8" fill="#C46F2E" stroke="{INK}" stroke-width="4"/>')
+    return _sq(x, y, r, squash, b)
+
+
+DRAW.update({"pig": pig, "goat": goat, "donkey": donkey, "mouse": mouse, "bird": bird, "owl": owl, "squirrel": squirrel})
